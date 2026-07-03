@@ -1,11 +1,13 @@
 import { useEffect, useRef } from 'react'
 
-/* The lens: a soft glass orb that replaces the cursor on fine pointers.
-   It trails the pointer with lag, swells over interactive elements, and
-   shows a label when the target sets data-cursor-label. Over .frost-card
-   surfaces it doubles as the defrost lens (mask handled in Work.jsx). */
+/* The lens: a small dot that tracks the pointer exactly, with a soft glass
+   ring trailing lightly behind it. The ring pops open on interactive
+   elements and over .frost-card surfaces it turns optically clear (mask
+   handled in Work.jsx). Scale/label changes are CSS transitions, not
+   JS-driven, so the response feels immediate rather than laggy. */
 export default function CursorLens() {
-  const orbRef = useRef(null)
+  const ringRef = useRef(null)
+  const dotRef = useRef(null)
   const labelRef = useRef(null)
 
   useEffect(() => {
@@ -13,22 +15,20 @@ export default function CursorLens() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     document.body.classList.add('lens-on')
-    const orb = orbRef.current
+    const ring = ringRef.current
+    const dot = dotRef.current
     const label = labelRef.current
 
     let tx = -100
     let ty = -100
     let x = tx
     let y = ty
-    let scale = 1
-    let targetScale = 1
     let raf
 
     const loop = () => {
-      x += (tx - x) * 0.16
-      y += (ty - y) * 0.16
-      scale += (targetScale - scale) * 0.14
-      orb.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%) scale(${scale})`
+      x += (tx - x) * 0.35
+      y += (ty - y) * 0.35
+      ring.style.transform = `translate(${x}px, ${y}px)`
       raf = requestAnimationFrame(loop)
     }
     raf = requestAnimationFrame(loop)
@@ -36,20 +36,17 @@ export default function CursorLens() {
     const onMove = (e) => {
       tx = e.clientX
       ty = e.clientY
+      dot.style.transform = `translate(${tx}px, ${ty}px)`
+
       const hit = e.target.closest('[data-cursor-label], a, button, .frost-card')
-      const text = hit?.dataset?.cursorLabel || hit?.closest('[data-cursor-label]')?.dataset?.cursorLabel
-      orb.classList.toggle('lens--clear', !!e.target.closest('.frost-card'))
-      if (text) {
-        label.textContent = text
-        orb.classList.add('has-label')
-        targetScale = 2.6
-      } else {
-        orb.classList.remove('has-label')
-        targetScale = hit ? 1.7 : 1
-      }
+      const text = hit?.dataset?.cursorLabel
+      ring.classList.toggle('lens--clear', !!e.target.closest('.frost-card'))
+      ring.classList.toggle('has-label', !!text)
+      ring.classList.toggle('is-active', !!hit)
+      if (text) label.textContent = text
     }
-    const onDown = () => { targetScale *= 0.82 }
-    const onUp = () => { onMove }
+    const onDown = () => ring.classList.add('is-down')
+    const onUp = () => ring.classList.remove('is-down')
     const onLeave = () => { tx = -100; ty = -100 }
 
     window.addEventListener('pointermove', onMove, { passive: true })
@@ -67,8 +64,13 @@ export default function CursorLens() {
   }, [])
 
   return (
-    <div className="lens" ref={orbRef} aria-hidden="true">
-      <span className="lens-label" ref={labelRef} />
-    </div>
+    <>
+      <div className="lens-dot" ref={dotRef} aria-hidden="true" />
+      <div className="lens" ref={ringRef} aria-hidden="true">
+        <div className="lens-core">
+          <span className="lens-label" ref={labelRef} />
+        </div>
+      </div>
+    </>
   )
 }

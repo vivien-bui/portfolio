@@ -5,13 +5,39 @@
    ============================================================ */
 
 /* ---------- Lens cursor ---------- */
+/* A small dot tracks the pointer 1:1; the glass ring trails lightly and
+   pops open on CSS transitions, so hover/press feedback reads instantly. */
+.lens-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-cursor);
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--ink);
+  pointer-events: none;
+  display: none;
+  will-change: transform;
+}
+body.lens-on .lens-dot { display: block; }
+
 .lens {
   position: fixed;
   top: 0;
   left: 0;
   z-index: var(--z-cursor);
-  width: 44px;
-  height: 44px;
+  pointer-events: none;
+  display: none;
+  will-change: transform;
+}
+body.lens-on .lens { display: block; }
+
+.lens-core {
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.75);
   background: rgba(255, 253, 248, 0.16);
@@ -21,15 +47,17 @@
     0 0 0 1px rgba(75, 46, 88, 0.06),
     0 8px 24px -8px rgba(75, 46, 88, 0.25),
     inset 0 1px 0 rgba(255, 255, 255, 0.7);
-  pointer-events: none;
-  display: none;
+  display: flex;
   align-items: center;
   justify-content: center;
-  will-change: transform;
+  transform: scale(1);
+  transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.18s;
 }
-body.lens-on .lens { display: flex; }
+.lens.is-active .lens-core { transform: scale(1.5); }
+.lens.has-label .lens-core { transform: scale(2.4); }
+.lens.is-down .lens-core { transform: scale(0.8); }
 /* over frosted imagery the lens itself must be optically clear */
-.lens.lens--clear {
+.lens.lens--clear .lens-core {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
   background: rgba(255, 253, 248, 0.05);
@@ -41,7 +69,7 @@ body.lens-on .lens { display: flex; }
   text-transform: uppercase;
   color: var(--ink);
   opacity: 0;
-  transition: opacity 0.25s;
+  transition: opacity 0.2s;
 }
 .lens.has-label .lens-label { opacity: 1; }
 
@@ -174,22 +202,30 @@ body.lens-on .lens { display: flex; }
 }
 .hero-cta { margin-top: 2.8rem; }
 
-.hero-frags { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-.hero-frag {
-  position: absolute;
-  padding: 0.85rem 1.3rem;
-  border-radius: 18px;
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.4rem;
+  margin: 3.2rem 0 0;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(75, 46, 88, 0.12);
+}
+.hero-stat { display: flex; flex-direction: column; gap: 0.3rem; }
+.hero-stat dt {
   font-family: var(--serif);
   font-style: italic;
-  font-size: 0.98rem;
-  color: var(--ink-70);
-  white-space: nowrap;
-  will-change: transform;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--ink);
 }
-.fr-a { top: 21%; right: 6%; rotate: 2deg; }
-.fr-b { top: 58%; right: 13%; rotate: -2.5deg; }
-.fr-c { top: 9%; right: 24%; rotate: 1deg; }
-.fr-d { bottom: 14%; right: 30%; rotate: -1.5deg; }
+.hero-stat dd {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-70);
+}
 
 .hero-cue {
   position: absolute;
@@ -752,7 +788,7 @@ body.lens-on .lens { display: flex; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 940px) {
-  .hero-frags { display: none; }
+  .hero-stats { gap: 1.6rem; }
   .chapter { grid-template-columns: 1fr; gap: 1.8rem; }
   .chapter--flip .chapter-card { order: 0; }
   .chapter--flip .chapter-meta { order: 0; }
