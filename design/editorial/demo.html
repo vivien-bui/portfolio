@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Strategy Papers — Editorial Concept Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f6f3ec;
+    --ink: #16130f;
+    --ink-60: rgba(22, 19, 15, 0.6);
+    --ink-35: rgba(22, 19, 15, 0.35);
+    --hairline: rgba(22, 19, 15, 0.18);
+    --accent: #d5401f;                 /* the single permitted color */
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'Inter', -apple-system, sans-serif;
+    --mono: 'JetBrains Mono', 'SF Mono', monospace;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--sans); }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 2rem; }
+
+  /* Masthead */
+  .masthead {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 1.4rem 0; border-bottom: 2px solid var(--ink);
+  }
+  .masthead .brand { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; }
+  .masthead nav a {
+    font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink-60); text-decoration: none; margin-left: 1.8rem;
+  }
+  .masthead nav a:hover { color: var(--accent); }
+
+  /* Hero — typographic front page */
+  .front { padding: 6rem 0 5rem; border-bottom: 1px solid var(--hairline); }
+  .front .folio { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+  .front h1 {
+    font-family: var(--serif); font-weight: 700; letter-spacing: -0.02em;
+    font-size: clamp(3rem, 9vw, 7.5rem); line-height: 0.98; margin-top: 1.2rem; max-width: 14ch;
+  }
+  .front h1 .line { display: block; overflow: hidden; }
+  .front h1 .line > span { display: inline-block; transform: translateY(110%); transition: transform 1s var(--ease); }
+  .front.in h1 .line > span { transform: none; }
+  .front h1 .line:nth-child(2) > span { transition-delay: 0.12s; }
+  .front h1 .line:nth-child(3) > span { transition-delay: 0.24s; font-style: italic; font-weight: 500; }
+  .front .standfirst {
+    margin-top: 2.2rem; max-width: 52ch; font-size: 1.1rem; line-height: 1.7; color: var(--ink-60);
+  }
+
+  /* Index / contents rule */
+  .index { padding: 0; }
+  .entry {
+    display: grid; grid-template-columns: 6rem 1fr auto; align-items: baseline; gap: 2rem;
+    padding: 2.2rem 0; border-bottom: 1px solid var(--hairline);
+    text-decoration: none; color: inherit; position: relative;
+  }
+  .entry .no { font-family: var(--mono); font-size: 0.8rem; color: var(--ink-35); }
+  .entry h2 {
+    font-family: var(--serif); font-weight: 500; font-size: clamp(1.6rem, 3.4vw, 2.6rem);
+    letter-spacing: -0.01em; transition: color 0.35s var(--ease);
+  }
+  .entry .tag { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-60); }
+  .entry:hover h2 { color: var(--accent); font-style: italic; }
+
+  /* The Plate — full-bleed, one project, one moment, full color */
+  .plate { padding: 6rem 0; }
+  .plate .caption-row {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--ink-60); margin-bottom: 1rem;
+  }
+  .plate .caption-row .fig { color: var(--accent); }
+  .plate figure { margin: 0; border: 1px solid var(--hairline); }
+  .plate img {
+    display: block; width: 100%;
+    filter: grayscale(1) contrast(1.06) brightness(1.02);   /* ink duotone at rest */
+    transition: filter 1.4s var(--ease);
+  }
+  .plate.developed img { filter: none; }                     /* the darkroom develop */
+  .plate figcaption {
+    padding: 1rem 1.2rem; border-top: 1px solid var(--hairline);
+    font-size: 0.9rem; color: var(--ink-60); display: flex; justify-content: space-between; gap: 2rem;
+  }
+  .plate figcaption em { font-family: var(--serif); }
+
+  /* Transcription block — Coriander embedded text, typeset as evidence */
+  .transcript { padding: 5rem 0 6rem; border-top: 2px solid var(--ink); }
+  .transcript .head { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 3rem; }
+  .transcript .quote-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0; border-top: 1px solid var(--hairline); }
+  .transcript blockquote {
+    padding: 2.5rem 2.5rem 2.5rem 0; margin: 0; border-bottom: 1px solid var(--hairline);
+    font-family: var(--serif); font-size: clamp(1.4rem, 2.4vw, 2rem); font-style: italic; line-height: 1.3;
+  }
+  .transcript blockquote cite {
+    display: block; margin-top: 1.2rem; font-family: var(--mono); font-style: normal;
+    font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-35);
+  }
+
+  /* Results table */
+  .results table { width: 100%; border-collapse: collapse; margin-top: 2rem; }
+  .results th, .results td { text-align: left; padding: 1rem 0; border-bottom: 1px solid var(--hairline); }
+  .results th { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-35); font-weight: 500; }
+  .results td.metric { font-family: var(--serif); font-size: 1.8rem; font-weight: 700; width: 12rem; }
+  .results td.desc { color: var(--ink-60); font-size: 0.95rem; }
+
+  footer { padding: 3rem 0 4rem; font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-35); display: flex; justify-content: space-between; }
+
+  /* Draw-in hairlines */
+  .rule-draw { position: relative; }
+  .rule-draw::after {
+    content: ''; position: absolute; left: 0; bottom: -1px; height: 1px; width: 0;
+    background: var(--ink); transition: width 1.2s var(--ease);
+  }
+  .rule-draw.in::after { width: 100%; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .front h1 .line > span { transform: none; transition: none; }
+    .plate img { transition: none; }
+    .rule-draw::after { transition: none; }
+  }
+  @media (max-width: 700px) {
+    .entry { grid-template-columns: 3rem 1fr; }
+    .entry .tag { grid-column: 2; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="wrap">
+    <header class="masthead">
+      <span class="brand">The Strategy Papers — Vivien Bui</span>
+      <nav>
+        <a href="#index">Index</a><a href="#">About</a><a href="#">Contact</a>
+      </nav>
+    </header>
+
+    <section class="front" id="front">
+      <p class="folio">Vol. 01 — Selected Campaigns 2023–2025</p>
+      <h1 aria-label="The work, in black and white.">
+        <span class="line"><span>The work,</span></span>
+        <span class="line"><span>in black</span></span>
+        <span class="line"><span>&amp; white.</span></span>
+      </h1>
+      <p class="standfirst">
+        Five campaigns that earned 1.2 billion impressions are printed here in ink first —
+        because the thinking should hold up before the colour turns on. Open a plate to see
+        each one develop.
+      </p>
+    </section>
+
+    <section class="index" id="index">
+      <a class="entry" href="#plate-coriander">
+        <span class="no">No.05</span><h2>Doritos “Wash Your Mouth Out”</h2><span class="tag">PR · Product · 450M reach</span>
+      </a>
+      <a class="entry" href="#">
+        <span class="no">No.01</span><h2>The Twisties Election</h2><span class="tag">Activation · 702M impressions</span>
+      </a>
+      <a class="entry" href="#">
+        <span class="no">No.02</span><h2>Cruiser × Brat Summer</h2><span class="tag">Launch · 757K reached</span>
+      </a>
+      <a class="entry" href="#">
+        <span class="no">No.03</span><h2>SharkBeauty CryoGlow</h2><span class="tag">360° Social · 18.8× ROI</span>
+      </a>
+      <a class="entry" href="#">
+        <span class="no">No.04</span><h2>Australian Fashion Week</h2><span class="tag">Event · 3M views</span>
+      </a>
+    </section>
+
+    <section class="plate" id="plate-coriander">
+      <div class="caption-row rule-draw">
+        <span class="fig">Fig. 01</span><span>Doritos Coriander — OOH adjacent to soap retailers</span>
+      </div>
+      <figure>
+        <img src="../../Doritos_Coriander_Mumbrella_150424_5mb.jpg" alt="Doritos Wash Your Mouth Out campaign board">
+        <figcaption>
+          <span><em>“Wash Your Mouth Out,”</em> 2024. Ultra-limited run of 500 packs.</span>
+          <span>Scroll: the plate develops from ink to colour.</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="transcript">
+      <p class="head">Transcribed from the campaign imagery — No.05, Doritos Coriander</p>
+      <div class="quote-grid">
+        <blockquote>“A soap tasting chip? Not a fable.”
+          <cite>OOH headline — Aesop-adjacent site, 2024</cite>
+        </blockquote>
+        <blockquote>“Boldly fragrant &amp; indulgently soapy chips? Delush.”
+          <cite>OOH headline — Lush-adjacent site, 2024</cite>
+        </blockquote>
+        <blockquote>“Doritos new flavour that’ll divide the nation.”
+          <cite>Press — KIIS 1065</cite>
+        </blockquote>
+      </div>
+
+      <div class="results">
+        <table>
+          <thead><tr><th>Result</th><th>Detail</th></tr></thead>
+          <tbody>
+            <tr><td class="metric">430</td><td class="desc">Pieces of earned media — KPI exceeded by 410</td></tr>
+            <tr><td class="metric">450M+</td><td class="desc">Earned reach, surpassing target by 441M</td></tr>
+            <tr><td class="metric">95.7%</td><td class="desc">Brand mention in headlines</td></tr>
+            <tr><td class="metric">400×</td><td class="desc">Winning auction bid vs. original pack price</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <span>The Strategy Papers — concept demo</span>
+      <span>/design/editorial</span>
+    </footer>
+  </div>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      e.target.classList.add('in');
+      if (e.target.classList.contains('plate')) e.target.classList.add('developed');
+      io.unobserve(e.target);
+    }
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.front, .plate, .rule-draw').forEach(el => io.observe(el));
+  // Kick the front-page headline immediately
+  requestAnimationFrame(() => document.getElementById('front').classList.add('in'));
+</script>
+</body>
+</html>

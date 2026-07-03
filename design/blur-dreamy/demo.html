@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blur Dreamy — Portfolio Concept Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="glass.css">
+<link rel="stylesheet" href="animations.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: var(--font-body);
+    color: var(--ink);
+    background: var(--canvas);
+    overflow-x: hidden;
+  }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+  section { padding: 7rem 0; }
+
+  /* Hero */
+  .hero { min-height: 92vh; display: flex; align-items: center; padding-top: 6rem; }
+  .hero .kicker {
+    font-size: var(--text-caption); letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--ink-faint); margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: var(--font-display); font-weight: 400;
+    font-size: var(--text-hero); line-height: 1.04; letter-spacing: -0.015em;
+    max-width: 16ch;
+  }
+  .hero h1 em { font-style: italic; font-weight: 600; }
+  .hero p.lede {
+    margin-top: 2rem; max-width: 46ch; font-size: 1.15rem; line-height: 1.65;
+    color: var(--ink-soft);
+  }
+  .hero .cta { margin-top: 2.75rem; display: flex; gap: 1rem; }
+
+  /* Work grid */
+  .section-head { margin-bottom: 3.5rem; }
+  .section-head h2 {
+    font-family: var(--font-display); font-weight: 400;
+    font-size: var(--text-h2); letter-spacing: -0.01em;
+  }
+  .section-head p { margin-top: 0.8rem; color: var(--ink-soft); max-width: 52ch; line-height: 1.6; }
+
+  .work-grid {
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.75rem;
+  }
+  .work-item { grid-column: span 3; text-decoration: none; color: inherit; display: block; }
+  .work-item:nth-child(3), .work-item:nth-child(4), .work-item:nth-child(5) { grid-column: span 2; }
+  @media (max-width: 800px) { .work-item, .work-item:nth-child(n) { grid-column: span 6; } }
+
+  .work-item .frost-card { aspect-ratio: 16 / 11; }
+  .work-item .meta { display: flex; justify-content: space-between; align-items: baseline; padding: 1.1rem 0.35rem 0; }
+  .work-item .meta h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; }
+  .work-item .meta span { font-size: var(--text-caption); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); }
+
+  .placeholder-afw {
+    width: 100%; height: 100%;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(142,111,208,.65), transparent 60%),
+      radial-gradient(circle at 75% 80%, rgba(43,36,48,.75), transparent 70%),
+      linear-gradient(160deg, #4a3a6b, #1d1626);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .placeholder-afw span {
+    font-family: var(--font-display); font-style: italic; color: rgba(255,255,255,.85);
+    font-size: 1.4rem;
+  }
+
+  /* Coriander spotlight */
+  .spotlight { position: relative; }
+  .spotlight .glass { padding: clamp(2rem, 5vw, 4.5rem); }
+  .spotlight .kicker {
+    font-size: var(--text-caption); letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--ink-faint); margin-bottom: 1rem;
+  }
+  .spotlight h2 {
+    font-family: var(--font-display); font-weight: 400; font-size: var(--text-h2);
+    max-width: 22ch; letter-spacing: -0.01em;
+  }
+  .spotlight .story {
+    margin-top: 1.5rem; max-width: 62ch; line-height: 1.7; color: var(--ink-soft);
+  }
+  .clippings {
+    margin-top: 3rem; display: grid; gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+  .stats {
+    margin-top: 3.5rem; display: grid; gap: 2.5rem 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  }
+
+  footer { padding: 5rem 0 6rem; text-align: center; }
+  footer .sig { font-family: var(--font-display); font-style: italic; font-size: 1.5rem; }
+  footer p { margin-top: 0.75rem; color: var(--ink-faint); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+
+  <!-- Ambient layers -->
+  <div class="dream-field" aria-hidden="true">
+    <div class="blob blob--honey"></div>
+    <div class="blob blob--apricot"></div>
+    <div class="blob blob--lilac"></div>
+    <div class="blob blob--violet"></div>
+    <div class="blob blob--rose"></div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <nav class="glass-nav">
+    <a href="#work">Work</a>
+    <a href="#coriander">Featured</a>
+    <a href="#">About</a>
+    <a href="#">Contact</a>
+  </nav>
+
+  <header class="hero wrap">
+    <div>
+      <p class="kicker reveal" style="--i:0">Creative Strategist — Sydney / Everywhere</p>
+      <h1 class="reveal" style="--i:1">Strategy that starts <em>arguments</em> the whole country joins.</h1>
+      <p class="lede reveal" style="--i:2">
+        Five campaigns. 1.2&nbsp;billion earned impressions. One national coriander crisis.
+        I find the cultural fault line, and build the brand platform on top of it.
+      </p>
+      <div class="cta reveal" style="--i:3">
+        <a class="btn-glass" href="#work">See the work</a>
+        <a class="btn-glass" href="#">Get in touch</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="work" class="wrap">
+    <div class="section-head reveal">
+      <h2>Selected work</h2>
+      <p>Rest your eyes — everything sleeps under frost until you reach for it.
+         Hover a project and its true colours flood back.</p>
+    </div>
+
+    <div class="work-grid">
+      <a class="work-item aura reveal" style="--aura: var(--aura-coriander); --i:0" href="#coriander">
+        <div class="frost-card">
+          <img src="../../21.png" alt="Doritos Coriander social campaign">
+        </div>
+        <div class="meta"><h3>Doritos “Wash Your Mouth Out”</h3><span>PR · Product</span></div>
+      </a>
+
+      <a class="work-item aura reveal" style="--aura: var(--aura-twisties); --i:1" href="#">
+        <div class="frost-card">
+          <img src="../../s-blob-v1-IMAGE-Wm-rNo5rGn0.png" alt="Twisties Election OOH">
+        </div>
+        <div class="meta"><h3>Twisties Election</h3><span>Brand Activation</span></div>
+      </a>
+
+      <a class="work-item aura reveal" style="--aura: var(--aura-cruiser); --i:2" href="#">
+        <div class="frost-card">
+          <img src="../../s-blob-v1-IMAGE-IZC9GO6dg2c.jpeg" alt="Vodka Cruiser Summer Apple">
+        </div>
+        <div class="meta"><h3>Cruiser × Brat Summer</h3><span>Launch</span></div>
+      </a>
+
+      <a class="work-item aura reveal" style="--aura: var(--aura-shark); --i:3" href="#">
+        <div class="frost-card">
+          <img src="../../Shark%20Beauty%20social.png" alt="SharkBeauty CryoGlow social">
+        </div>
+        <div class="meta"><h3>CryoGlow Launch</h3><span>360° Social</span></div>
+      </a>
+
+      <a class="work-item aura reveal" style="--aura: var(--aura-afw); --i:4" href="#">
+        <div class="frost-card">
+          <div class="placeholder-afw"><span>Fashion Week</span></div>
+        </div>
+        <div class="meta"><h3>Australian Fashion Week</h3><span>Event</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section id="coriander" class="wrap spotlight">
+    <div class="glass reveal reveal--far">
+      <p class="kicker">Case Study 05 — Doritos Coriander, 2024</p>
+      <h2>1 in 5 Australians taste soap. We made them a chip anyway.</h2>
+      <p class="story">
+        “Wash Your Mouth Out” dropped 500 packs of coriander-flavoured Doritos without warning,
+        ran OOH beside Aesop and Lush styled as aromatic soap, and let the nation fight it out.
+        The campaign fed consumer outrage back into itself — seeded mailers, the ‘I Hate
+        Coriander’ Facebook page, and an unplanned eBay auction for the final pack.
+        The words below aren’t written for this site; they’re lifted straight from the campaign.
+      </p>
+
+      <div class="clippings">
+        <figure class="clipping clipping--floating reveal" style="--tilt:-1.8deg; --i:0">
+          <blockquote>“A soap tasting chip? Not a fable.”</blockquote>
+          <cite>OOH — Aesop-adjacent site</cite>
+        </figure>
+        <figure class="clipping clipping--floating reveal" style="--tilt:1.4deg; --i:1">
+          <blockquote>“Boldly fragrant &amp; indulgently soapy chips? Delush.”</blockquote>
+          <cite>OOH — Lush-adjacent site</cite>
+        </figure>
+        <figure class="clipping clipping--floating reveal" style="--tilt:-1deg; --i:2">
+          <blockquote>“The most controversial chip in history…”</blockquote>
+          <cite>Press — taste.com.au</cite>
+        </figure>
+      </div>
+
+      <div class="stats">
+        <div class="reveal" style="--i:0"><div class="stat-value" data-count="430">0</div><div class="stat-label">Pieces of earned media</div></div>
+        <div class="reveal" style="--i:1"><div class="stat-value" data-count="450" data-suffix="M+">0</div><div class="stat-label">Earned reach</div></div>
+        <div class="reveal" style="--i:2"><div class="stat-value" data-count="95.7" data-suffix="%" data-decimals="1">0</div><div class="stat-label">Brand mention in headlines</div></div>
+        <div class="reveal" style="--i:3"><div class="stat-value" data-count="400" data-suffix="×">0</div><div class="stat-label">Final-pack auction bid</div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="sig">Let’s start the next argument.</p>
+    <p>Blur Dreamy — concept demo · assets in /design/blur-dreamy</p>
+  </footer>
+
+<script>
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Blur-to-sharp reveals
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+      const stat = e.target.querySelector?.('.stat-value') ||
+                   (e.target.classList.contains('stat-value') ? e.target : null);
+      if (stat) countUp(stat);
+    }
+  }, { threshold: 0.18 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Touch devices: melt frost on the card nearest viewport center
+  const focusIO = new IntersectionObserver((entries) => {
+    for (const e of entries) e.target.classList.toggle('is-focused', e.isIntersecting);
+  }, { rootMargin: '-42% 0px -42% 0px' });
+  if (matchMedia('(hover: none)').matches) {
+    document.querySelectorAll('.aura').forEach(el => focusIO.observe(el));
+  }
+
+  // Count-up stats
+  function countUp(el) {
+    const target = parseFloat(el.dataset.count);
+    const suffix = el.dataset.suffix || '';
+    const dec = parseInt(el.dataset.decimals || '0', 10);
+    if (reduced) { el.textContent = target.toFixed(dec) + suffix; return; }
+    const t0 = performance.now(), dur = 1400;
+    (function tick(t) {
+      const p = Math.min((t - t0) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 4);
+      el.textContent = (target * eased).toFixed(dec) + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    })(t0);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+/* ============================================================
+   BLUR DREAMY — Design tokens
+   Ethereal frosted-glass system: warm gradient field, film
+   grain, glass surfaces, serif display + sans body.
+   ============================================================ */
+
+:root {
+  /* --- Gradient field (the ambient light the site lives in) --- */
+  --dream-apricot: #ff9e6a;
+  --dream-honey:   #ffd489;
+  --dream-peach:   #ffb37c;
+  --dream-lilac:   #b79ae8;
+  --dream-violet:  #7d5fc4;
+  --dream-rose:    #f4a9b8;
+
+  /* --- Canvas & ink --- */
+  --canvas: #f7efe4;          /* warm cream base under the blobs */
+  --ink:    #2b2430;          /* warm near-black, never pure #000 */
+  --ink-soft: rgba(43, 36, 48, 0.64);
+  --ink-faint: rgba(43, 36, 48, 0.38);
+
+  /* --- Glass surfaces --- */
+  --glass-bg: rgba(255, 253, 248, 0.42);
+  --glass-bg-strong: rgba(255, 253, 248, 0.62);
+  --glass-border: rgba(255, 255, 255, 0.55);
+  --glass-highlight: rgba(255, 255, 255, 0.85);
+  --glass-blur: 22px;
+  --glass-saturate: 1.35;
+
+  /* --- Frost veil (imagery treatment at rest) --- */
+  --veil-desaturate: 0.85;    /* grayscale() amount on resting imagery */
+  --veil-tint: linear-gradient(
+    135deg,
+    rgba(255, 212, 137, 0.28),
+    rgba(255, 179, 124, 0.18) 40%,
+    rgba(183, 154, 232, 0.26)
+  );
+  --veil-blur: 10px;
+
+  /* --- Per-project auras (blurred glow behind each card).
+         Diffused brand color reads as light, not flat color. --- */
+  --aura-twisties: #e8b33a;
+  --aura-cruiser:  #9dc93b;
+  --aura-shark:    #e8a7c4;
+  --aura-afw:      #8e6fd0;
+  --aura-coriander:#3f9c52;
+
+  /* --- Type --- */
+  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --text-hero: clamp(3rem, 8vw, 7rem);
+  --text-h2: clamp(2rem, 4.5vw, 3.5rem);
+  --text-h3: clamp(1.35rem, 2.2vw, 1.8rem);
+  --text-body: 1.0625rem;
+  --text-caption: 0.8125rem;
+
+  /* --- Shape & depth --- */
+  --radius-card: 28px;
+  --radius-pill: 999px;
+  --shadow-glass:
+    0 1px 0 var(--glass-highlight) inset,
+    0 24px 60px -24px rgba(75, 46, 88, 0.28),
+    0 6px 18px -8px rgba(75, 46, 88, 0.14);
+
+  /* --- Motion --- */
+  --ease-dreamy: cubic-bezier(0.22, 1, 0.36, 1);   /* long, soft settle */
+  --ease-melt: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-reveal: 1.1s;
+  --dur-hover: 0.7s;
+  --dur-drift: 75s;                                 /* ambient blob loop */
+
+  /* --- Grain --- */
+  --grain-opacity: 0.06;
+}

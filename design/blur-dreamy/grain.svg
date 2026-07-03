@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300">
+  <!-- Fine film grain tile. Overlay at ~6% opacity with mix-blend-mode: overlay.
+       Kept in sync with the inline data-URI in glass.css (.grain). -->
+  <filter id="n">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
+  </filter>
+  <rect width="100%" height="100%" filter="url(#n)"/>
+</svg>
