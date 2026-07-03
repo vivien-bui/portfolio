@@ -1,124 +1,190 @@
+// Case study content. Copy for Doritos Coriander is drawn from the written
+// award entries and from text embedded in the campaign imagery itself
+// (OOH headlines, press clippings, results slides).
+
+const BASE = import.meta.env.BASE_URL
+
 export const caseStudies = [
   {
     id: 'twisties-election',
-    title: 'Twisties Election',
-    subtitle: 'Transforming Flavor Debate into National Campaign',
+    no: '01',
+    title: 'The Twisties Election',
+    tagline: 'The flavour feud that fired up a nation',
     category: 'Brand Activation',
-    image: '/images/twisties.jpg',
-    color: '#dc2626',
-    problem: 'Twisties was experiencing declining brand affinity within the snack category. We needed to reconnect with consumers and differentiate in a crowded market.',
-    challenge: 'The brand needed a culturally resonant platform that could transcend a simple product message and tap into something meaningful for Australian audiences.',
-    approach: 'We identified a powerful pre-existing insight: the Chicken vs. Cheese flavor preference debate that naturally divides consumers. Rather than just acknowledge it, we weaponized this insight to create the "Twisties Election" — transforming a flavor preference into a nationally resonant campaign.',
-    strategy: [
-      'Built a three-phased campaign spanning PR, out-of-home (OOH), activations, and social',
-      'Created divisive, shareable content that encouraged Australians to take sides',
-      'Integrated across channels with coordinated messaging and visual identity',
-      'Leveraged social as the primary driver of engagement and conversation'
+    year: '2024–25',
+    accent: '#e8b33a',
+    card: `${BASE}images/twisties-card.webp`,
+    cardAlt: 'Vandalised VOTE posters for Twisties Chicken vs Cheese in a bus shelter',
+    hero: `${BASE}images/twisties-stage.webp`,
+    heroAlt: 'Chicken vs Cheese election night broadcast with Twisties mascots on stage',
+    insight:
+      "Despite being one of Australia's most iconic snack rivalries, 75-year-old Twisties faced declining passion for Chicken and Cheese. The universal truth we leaned on: you don't know what you've got 'til it's gone — or until you think it's gone.",
+    play:
+      "We fabricated a crisis. 'Chickeese' — an unholy hybrid of the two flavours — leaked on Reddit and spiralled into a national news story. Then, with passions at fever pitch, we called an election to settle the debate once and for all: Australia's Official Twistie.",
+    execution: [
+      "'Chickeese' leaks on Reddit; Chicken and Cheese fans go into meltdown",
+      'A full-page apology cancels Chickeese amid escalating outcry',
+      'A snap election is called, with celebrity candidates for both parties',
+      "Vandalised OOH and transit become lightning rods — 'CHICKEN RULES' sprayed over VOTE CHEESE",
+      'Viral influencer dance remix headlines the campaign spot as voting explodes',
+      'Chicken is crowned; Cheese fans demand a recount',
     ],
-    results: {
-      'Earned Impressions': '702M',
-      'Earned Media Pieces': '579',
-      'Unit Sales Lift': '+19.2%',
-      'Ad Recall Lift': '+21.8 points',
-      'Awards': 'TikTok Award for Best Social Media Campaign 2025'
-    },
-    deliverables: ['PR Campaign', 'OOH Creative', 'Social Content Suite', 'Activation Strategy'],
-    keyMetrics: [
-      { label: 'Earned Impressions', value: '702M', highlight: true },
-      { label: 'Media Pieces', value: '579' },
-      { label: 'Sales Lift', value: '+19.2%', highlight: true },
-      { label: 'Ad Recall Lift', value: '+21.8pts' }
-    ]
+    stats: [
+      { value: 702, suffix: 'M', label: 'Earned impressions' },
+      { value: 579, label: 'Earned media pieces' },
+      { value: 800, prefix: '+', suffix: '%', label: 'YoY social engagement' },
+      { value: 14.6, prefix: '+', suffix: '%', decimals: 1, label: 'Unit sales' },
+    ],
+    clippings: [
+      {
+        quote: 'More than just a snack attack: Sydney light rail and trams vandalized.',
+        source: 'Breaking news coverage',
+      },
+      {
+        quote: "Democracy has never been more ridiculous — or more effective.",
+        source: 'Campaign results film',
+      },
+    ],
+    award: 'TikTok Award — Best Social Media Campaign 2025',
+    deliverables: ['PR stunt architecture', 'OOH & transit', 'Social content suite', 'Election-night activation'],
+    marquee: 'Chicken vs Cheese — 702M impressions',
   },
   {
-    id: 'vodka-cruiser-brat-summer',
-    title: 'Vodka Cruiser Brat Summer',
-    subtitle: 'Redefining Brand for Gen Z Through Viral Culture',
-    category: 'Product Launch',
-    image: '/images/vodka-cruiser.jpg',
-    color: '#d97706',
-    problem: 'Vodka Cruiser was perceived as a drink for a different generation. We needed to reposition the brand as modern, cool, and culturally relevant to Gen Z consumers.',
-    challenge: 'The brand carried legacy perceptions from previous eras. How could we authentically tap into Gen Z culture while launching a new flavor?',
-    approach: 'We identified the perfect moment: Charli XCX\'s cultural momentum and the "brat" aesthetic taking over Gen Z. We created a strategic partnership and flavor release that spoke directly to this cultural moment.',
-    strategy: [
-      'Tapped into a global viral moment at the exact right time',
-      'Leveraged Charli XCX\'s cultural momentum and credibility with Gen Z',
-      'Created brat-coded brand identity and messaging',
-      'Integrated event activations, OOH, and social-first content',
-      'Built community through authentic cultural participation'
+    id: 'doritos-coriander',
+    no: '02',
+    title: 'Doritos “Wash Your Mouth Out”',
+    tagline: '1 in 5 Australians taste soap. We made them a chip anyway.',
+    category: 'PR · Limited Product',
+    year: '2024',
+    accent: '#3f9c52',
+    card: `${BASE}images/coriander-card.webp`,
+    cardAlt: 'Doritos Coriander Instagram story surrounded by divided consumer comments',
+    hero: `${BASE}images/coriander-board.webp`,
+    heroAlt: 'Wash Your Mouth Out campaign case board with pack shot, press and results',
+    insight:
+      '1 in 5 Australians possess olfactory genes that make coriander taste like soap. In a country already at war over food, that genetic fault line was a national debate waiting for a spark — and a brand bold enough to take a side.',
+    play:
+      'We launched an ultra-limited run of 500 coriander-flavoured packs, without warning, and put the OOH next to soap retailers Aesop and Lush — styling the chips as aromatic soap. The backlash became the media plan.',
+    execution: [
+      '500 packs drop unannounced; OOH runs beside Aesop & Lush styled as soap product',
+      'Seeded mailers to earned influencers, filled with real consumer comments and reactions',
+      "Stoked the fire in the 'I Hate Coriander' Facebook page as UGC flooded in",
+      'Earned television, print and online coverage drove national saturation',
+      'The final pack went to an unplanned eBay auction — and the country kept bidding',
     ],
-    results: {
-      'Users Reached': '757K',
-      'Event Activations': 'Laneway Festival + Digital Integrations',
-      'Social Engagement': 'High viral velocity'
-    },
-    deliverables: ['Social Content Campaign', 'OOH Creative', 'Festival Activation', 'Brand Assets'],
-    keyMetrics: [
-      { label: 'Users Reached', value: '757K', highlight: true },
-      { label: 'Primary Platform', value: 'TikTok-first' },
-      { label: 'Event Activations', value: 'Multi-city' }
-    ]
+    stats: [
+      { value: 450, suffix: 'M+', label: 'Earned reach — target beaten by 441M' },
+      { value: 430, label: 'Pieces of earned media' },
+      { value: 95.7, suffix: '%', decimals: 1, label: 'Brand mention in headlines' },
+      { value: 400, suffix: '×', label: 'Final-pack auction bid vs pack price' },
+    ],
+    clippings: [
+      { quote: 'A soap tasting chip? Not a fable.', source: 'OOH — Aesop-adjacent site' },
+      { quote: 'Boldly fragrant & indulgently soapy chips? Delush.', source: 'OOH — Lush-adjacent site' },
+      { quote: 'The most controversial chip in history…', source: 'Press — taste.com.au' },
+      { quote: "Doritos' new flavour that'll divide the nation.", source: 'Press — KIIS 1065' },
+    ],
+    gallery: [
+      { src: `${BASE}images/coriander-team.webp`, alt: 'Creators filming first-taste reactions to Coriander Doritos' },
+      { src: `${BASE}images/coriander-press.webp`, alt: 'Collage of 430 pieces of earned media coverage' },
+    ],
+    deliverables: ['Product & pack strategy', 'Soap-adjacent OOH', 'Tactical PR & seeding', 'Reactive social'],
+    marquee: 'A soap tasting chip? Not a fable.',
+  },
+  {
+    id: 'cruiser-brat-summer',
+    no: '03',
+    title: 'Cruiser × Brat Summer',
+    tagline: 'When the culture went brat, Cruiser was already cold',
+    category: 'Product Launch',
+    year: '2024',
+    accent: '#9dc93b',
+    card: `${BASE}images/cruiser-card.webp`,
+    cardAlt: 'Vodka Cruiser Summer Apple four-pack against a lime green backdrop',
+    hero: `${BASE}images/cruiser-billboard.webp`,
+    heroAlt: "Roadside billboards reading 'ur so… drinkin' that?' in brat green",
+    insight:
+      "Vodka Cruiser carried the memory of someone else's youth. Gen Z wasn't going to be argued into the brand — but they could meet it inside their own cultural moment, if we moved at the speed of the feed.",
+    play:
+      "Charli XCX turned the world lime green and we answered in kind: a Summer Apple release with brat-coded OOH ('drinkin' that? ur so…') timed to the exact cultural second, from Laneway Festival to the group chat.",
+    execution: [
+      'Summer Apple flavour drop, brat-coded from pack to platform',
+      "Lowercase billboards speak fluent brat — 'dyeing your hair green for a festival?'",
+      'Laneway Festival activation puts the bottle in the culture, not just the ad break',
+      'Social-first content built for velocity over polish',
+    ],
+    stats: [
+      { value: 757, suffix: 'K', label: 'Users reached' },
+      { value: 1, suffix: ' summer', label: 'Owned, start to finish' },
+    ],
+    deliverables: ['Cultural timing strategy', 'OOH', 'Festival activation', 'Social campaign'],
+    marquee: "ur so… drinkin' that?",
   },
   {
     id: 'sharkbeauty-cryoglow',
-    title: 'SharkBeauty CryoGlow Launch',
-    subtitle: 'Introducing Medical Device to Skincare Category',
-    category: 'Product Launch',
-    image: '/images/sharkbeauty.jpg',
-    color: '#2563eb',
-    problem: 'SharkBeauty needed to launch the CryoGlow medical device into the Australian skincare market. The category was crowded and the product category was entirely new to consumers.',
-    challenge: 'How do you launch a medical device in the beauty space? The challenge was establishing credibility while making it accessible and desirable to beauty consumers.',
-    approach: 'We partnered with Chloe Morello, an underpriced beauty creator with strong credibility and authentic connections to our core audience. Using 18 months of social insights, we identified growing demand for expert-led beauty content and built a social-first 360° campaign around her voice.',
-    strategy: [
-      'Partnered with trusted beauty creator (Chloe Morello) for authentic credibility',
-      'Built social-first campaign spanning premium assets and bespoke content series',
-      'Created complementary OOH creative for brand awareness',
-      'Supported with high-volume \'always on\' social content',
-      'Activated micro-influencers, localized global assets, and community engagement',
-      'Executed event activations for trial and engagement'
+    no: '04',
+    title: 'SharkBeauty CryoGlow',
+    tagline: 'A medical device, made covetable',
+    category: '360° Launch',
+    year: '2024',
+    accent: '#e8a7c4',
+    card: `${BASE}images/shark-card.webp`,
+    cardAlt: 'Grid of phones playing CryoGlow LED mask creator content',
+    hero: `${BASE}images/shark-light.webp`,
+    heroAlt: 'Light Therapy content series by Shark CryoGlow on two phones',
+    insight:
+      '18 months of social listening showed beauty audiences drifting from hype to expertise. A clinical LED mask could win the crowded skincare market — if the person holding it was someone they already trusted.',
+    play:
+      'We built the launch around Chloe Morello — credible, loved, underpriced by the market — and wrapped a 360° campaign around her voice: premium series, always-on social, micro-influencers, OOH and events.',
+    execution: [
+      'Creator partnership with Chloe Morello anchors the launch in trust',
+      "Bespoke content series — 'Light Therapy' — turns clinical claims into watchable ritual",
+      '100+ pieces of always-on social keep the algorithm fed for weeks',
+      'Micro-influencer and event program drives trial across AU + NZ',
     ],
-    results: {
-      'Total Reach (AU+NZ)': '12.5M',
-      'Social Content Pieces': '100+',
-      'Units Sold (Week 1)': '850 (target: 300)',
-      'Creative ROI': '18.8x'
-    },
-    deliverables: ['Campaign Strategy', 'Social Content Series', 'Creator Partnership Program', 'OOH Creative', 'Event Activation', 'Influencer Program'],
-    keyMetrics: [
-      { label: 'Total Reach', value: '12.5M', highlight: true },
-      { label: 'Social Content', value: '100+' },
-      { label: 'Week 1 Sales', value: '850 units', highlight: true },
-      { label: 'Creative ROI', value: '18.8x' }
-    ]
+    stats: [
+      { value: 12.5, suffix: 'M', decimals: 1, label: 'Total reach AU + NZ' },
+      { value: 18.8, suffix: '×', decimals: 1, label: 'Creative ROI' },
+      { value: 850, label: 'Week-one units — target was 300' },
+      { value: 100, suffix: '+', label: 'Pieces of social content' },
+    ],
+    deliverables: ['Launch strategy', 'Creator partnership', 'Content series', 'OOH & events'],
+    marquee: '18.8× creative ROI — CryoGlow',
   },
   {
     id: 'australian-fashion-week',
-    title: 'Australian Fashion Week Sponsorship',
-    subtitle: 'Bringing TikTok Energy to a Traditional Fashion Event',
-    category: 'Event Activation',
-    image: '/images/afw.jpg',
-    color: '#7c3aed',
-    problem: 'The sponsorship partnership with Australian Fashion Week presented an opportunity to elevate brand presence at a major cultural event. The challenge: the event\'s traditional, polished aesthetic didn\'t naturally align with contemporary social culture.',
-    challenge: 'Fashion Week is historically known for its Instagram-perfect, curated aesthetic. How could we bring authentic, real-time TikTok energy to maintain relevance with younger audiences while respecting the event\'s prestige?',
-    approach: 'We flipped the script on AFW\'s traditional coverage model. Instead of polished, post-produced content, we brought TikTok-first thinking to the runway — capturing raw energy, behind-the-scenes moments, and authentic audience reactions as they happened.',
-    strategy: [
-      'Mobilized influencer network across the event',
-      'Captured behind-the-scenes moments and live energy',
-      'Executed on-the-ground vox pops and genuine reactions',
-      'Ran integrated giveaway strategy to drive engagement',
-      'Used real-time content creation and distribution',
-      'Leveraged Stories and short-form video as primary format'
+    no: '05',
+    title: 'Australian Fashion Week',
+    tagline: 'TikTok energy on a polished runway',
+    category: 'Event Sponsorship',
+    year: '2024',
+    accent: '#8e6fd0',
+    card: null, // imagery under embargo — rendered as a typographic panel
+    cardAlt: 'Australian Fashion Week — typographic panel',
+    hero: null,
+    heroAlt: '',
+    insight:
+      "Fashion Week is built for Instagram perfection — and younger audiences scroll straight past perfection. The prestige was real; the energy wasn't translating.",
+    play:
+      'We flipped the coverage model: instead of polished post-produced films, we ran TikTok-first — raw backstage moments, vox pops, live reactions and giveaways captured and posted while the runway was still warm.',
+    execution: [
+      'Influencer network mobilised across every show',
+      'Behind-the-scenes and front-row reactions captured in real time',
+      'On-the-ground vox pops bring the audience onto the runway',
+      'Integrated giveaways convert spectacle into participation',
     ],
-    results: {
-      'Total Views': '3M',
-      'Posts & Stories': '270',
-      'Engagement Rate Increase': '+4.34%'
-    },
-    deliverables: ['Event Strategy', 'Content Calendar', 'Influencer Activation', 'Real-time Social Program', 'Giveaway Mechanics'],
-    keyMetrics: [
-      { label: 'Total Views', value: '3M', highlight: true },
-      { label: 'Posts & Stories', value: '270' },
-      { label: 'Engagement Lift', value: '+4.34%', highlight: true }
-    ]
-  }
-];
+    stats: [
+      { value: 3, suffix: 'M', label: 'Total views' },
+      { value: 270, label: 'Posts & stories' },
+      { value: 4.34, prefix: '+', suffix: '%', decimals: 2, label: 'Engagement rate' },
+    ],
+    deliverables: ['Event strategy', 'Real-time content ops', 'Influencer activation', 'Giveaway mechanics'],
+    marquee: 'Fashion Week, posted before the encore',
+  },
+]
+
+export const totals = {
+  impressions: '1.2B+',
+  campaigns: '5',
+  award: 'TikTok Award 2025',
+}
