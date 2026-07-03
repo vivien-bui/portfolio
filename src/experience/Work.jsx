@@ -1,6 +1,7 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { caseStudies } from '../data/cases'
 import { useReveal, setAtmoTint } from './hooks'
+import FrostGlass from './FrostGlass'
 
 /* One case study chapter: ghosted index numeral, frost-veiled imagery the
    cursor wipes clean, meta rail. Hovering leans the whole sky toward the
@@ -8,8 +9,10 @@ import { useReveal, setAtmoTint } from './hooks'
 function CaseCard({ cs, flip, onOpen }) {
   const veilRef = useRef(null)
   const cardRef = useRef(null)
+  const [glFrost, setGlFrost] = useState(false)
 
   const onMove = (e) => {
+    if (glFrost) return
     const veil = veilRef.current
     const card = cardRef.current
     if (!veil || !card) return
@@ -53,7 +56,8 @@ function CaseCard({ cs, flip, onOpen }) {
               <small>runway stills in the vault</small>
             </span>
           )}
-          <span className="frost-veil" ref={veilRef} aria-hidden="true" />
+          {!glFrost && <span className="frost-veil" ref={veilRef} aria-hidden="true" />}
+          <FrostGlass onActive={setGlFrost} />
           <span className="frost-hint" aria-hidden="true">wipe the frost</span>
         </span>
       </button>

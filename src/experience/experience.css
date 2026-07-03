@@ -783,3 +783,52 @@ body.lens-on .lens { display: flex; }
   .overlay-frost, .overlay-sheet { animation: none; }
   .hero-word, .clipping { transition: none; }
 }
+
+/* ---------- WebGL frost (FrostGlass) ---------- */
+.frost-gl {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ---------- Cinematic case morph (View Transitions) ---------- */
+.ov-hero { view-transition-name: case-hero; }
+.ov-head h2 { view-transition-name: case-title; }
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.45s;
+}
+::view-transition-group(case-hero),
+::view-transition-group(case-title) {
+  animation-duration: 0.65s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 10;
+}
+/* let the moving snapshots fill the morphing box instead of stretching */
+::view-transition-old(case-hero),
+::view-transition-new(case-hero) {
+  animation: none;
+  mix-blend-mode: normal;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  overflow: clip;
+}
+::view-transition-old(case-title),
+::view-transition-new(case-title) {
+  animation-duration: 0.65s;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-image-pair(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
