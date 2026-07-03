@@ -1,0 +1,224 @@
+/* ============================================================
+   BLUR DREAMY — Surfaces & components
+   The gradient field, film grain, glass primitives, frost-veil
+   imagery treatment, nav pill, buttons, quote clippings.
+   Requires tokens.css.
+   ============================================================ */
+
+/* ---------- The ambient gradient field ---------- */
+/* Fixed layer of enormous blurred blobs; content scrolls above it. */
+.dream-field {
+  position: fixed;
+  inset: -20%;
+  z-index: -2;
+  background: var(--canvas);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.dream-field .blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.75;
+  will-change: transform;
+}
+
+.blob--honey   { width: 55vw; height: 55vw; top: -10%; left: -8%;
+                 background: radial-gradient(circle, var(--dream-honey), transparent 70%); }
+.blob--apricot { width: 48vw; height: 48vw; top: 22%; right: -12%;
+                 background: radial-gradient(circle, var(--dream-apricot), transparent 70%); }
+.blob--lilac   { width: 52vw; height: 52vw; bottom: -14%; left: 18%;
+                 background: radial-gradient(circle, var(--dream-lilac), transparent 70%); }
+.blob--violet  { width: 38vw; height: 38vw; top: 48%; left: -10%;
+                 background: radial-gradient(circle, var(--dream-violet), transparent 70%);
+                 opacity: 0.45; }
+.blob--rose    { width: 34vw; height: 34vw; bottom: 8%; right: 6%;
+                 background: radial-gradient(circle, var(--dream-rose), transparent 70%);
+                 opacity: 0.5; }
+
+/* ---------- Film grain ---------- */
+/* Inline SVG turbulence so there is no network request.
+   Same texture as grain.svg — keep the two in sync. */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 300px 300px;
+}
+
+/* ---------- Glass primitives ---------- */
+.glass {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-glass);
+}
+
+.glass--strong { background: var(--glass-bg-strong); }
+
+/* Floating pill nav */
+.glass-nav {
+  position: fixed;
+  top: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  padding: 0.8rem 1.9rem;
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass);
+}
+
+.glass-nav a {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+  text-decoration: none;
+  transition: color var(--dur-hover) var(--ease-dreamy);
+}
+.glass-nav a:hover { color: var(--ink); }
+
+/* Glass button */
+.btn-glass {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.9rem 1.9rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  box-shadow: var(--shadow-glass);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: var(--ink);
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform var(--dur-hover) var(--ease-dreamy),
+              box-shadow var(--dur-hover) var(--ease-dreamy);
+}
+.btn-glass:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 1px 0 var(--glass-highlight) inset,
+              0 32px 70px -24px rgba(75, 46, 88, 0.38),
+              0 8px 22px -8px rgba(75, 46, 88, 0.18);
+}
+
+/* ---------- Frost-veil imagery (THE clash solution) ---------- */
+/* At rest: desaturated image under a tinted glass veil, so all five
+   campaigns share one warm temperature. On hover / .is-focused
+   (add via JS when the card is centered on touch screens), the
+   frost melts and full campaign color floods back — one project
+   at a time. */
+.frost-card {
+  position: relative;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.frost-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(var(--veil-desaturate)) contrast(0.96) brightness(1.04);
+  transform: scale(1.04);
+  transition: filter var(--dur-hover) var(--ease-melt),
+              transform 1.4s var(--ease-dreamy);
+}
+
+.frost-card::after {          /* the veil itself */
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--veil-tint);
+  -webkit-backdrop-filter: blur(var(--veil-blur));
+  backdrop-filter: blur(var(--veil-blur));
+  opacity: 1;
+  transition: opacity var(--dur-hover) var(--ease-melt),
+              backdrop-filter var(--dur-hover) var(--ease-melt);
+}
+
+.frost-card:hover img,
+.frost-card.is-focused img {
+  filter: none;
+  transform: scale(1);
+}
+.frost-card:hover::after,
+.frost-card.is-focused::after {
+  opacity: 0;
+  -webkit-backdrop-filter: blur(0);
+  backdrop-filter: blur(0);
+}
+
+/* Per-project aura — set --aura on the wrapper (e.g. style="--aura: var(--aura-coriander)") */
+.aura {
+  position: relative;
+}
+.aura::before {
+  content: '';
+  position: absolute;
+  inset: 8% -6% -6% -6%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, var(--aura, var(--dream-peach)), transparent 68%);
+  filter: blur(80px);
+  opacity: 0;
+  transition: opacity var(--dur-hover) var(--ease-melt);
+}
+.aura:hover::before,
+.aura.is-focused::before { opacity: 0.55; }
+
+/* ---------- Quote clippings (Coriander embedded-text treatment) ---------- */
+/* Frosted cards carrying copy lifted from campaign imagery, drifting
+   at slight angles as if suspended in the haze. */
+.clipping {
+  padding: 1.6rem 2rem;
+  border-radius: 20px;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass);
+  transform: rotate(var(--tilt, -1.5deg));
+  transition: transform var(--dur-hover) var(--ease-dreamy);
+}
+.clipping:hover { transform: rotate(0deg) translateY(-3px); }
+
+.clipping blockquote {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--text-h3);
+  line-height: 1.25;
+  color: var(--ink);
+}
+.clipping cite {
+  display: block;
+  margin-top: 0.75rem;
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: var(--text-caption);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}

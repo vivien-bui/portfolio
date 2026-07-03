@@ -1,0 +1,142 @@
+/* ============================================================
+   BLUR DREAMY — Motion system
+   Ambient blob drift, blur-to-sharp scroll reveals, frosted
+   page transitions, count-up stat styling hooks.
+   Requires tokens.css. Pair with the IntersectionObserver
+   snippet at the bottom of this file (in comments).
+   ============================================================ */
+
+/* ---------- Ambient drift (the site breathing) ---------- */
+@keyframes drift-a {
+  0%   { transform: translate(0, 0) scale(1); }
+  33%  { transform: translate(6vw, -4vh) scale(1.12); }
+  66%  { transform: translate(-4vw, 5vh) scale(0.94); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+@keyframes drift-b {
+  0%   { transform: translate(0, 0) scale(1); }
+  40%  { transform: translate(-7vw, 6vh) scale(1.08); }
+  75%  { transform: translate(5vw, -3vh) scale(0.9); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+@keyframes drift-c {
+  0%   { transform: translate(0, 0) scale(1) rotate(0deg); }
+  50%  { transform: translate(4vw, 7vh) scale(1.15) rotate(8deg); }
+  100% { transform: translate(0, 0) scale(1) rotate(0deg); }
+}
+
+.blob--honey   { animation: drift-a var(--dur-drift) var(--ease-dreamy) infinite; }
+.blob--apricot { animation: drift-b calc(var(--dur-drift) * 1.2) var(--ease-dreamy) infinite; }
+.blob--lilac   { animation: drift-c calc(var(--dur-drift) * 0.9) var(--ease-dreamy) infinite; }
+.blob--violet  { animation: drift-b calc(var(--dur-drift) * 1.45) var(--ease-dreamy) infinite reverse; }
+.blob--rose    { animation: drift-a calc(var(--dur-drift) * 1.1) var(--ease-dreamy) infinite reverse; }
+
+/* ---------- Blur-to-sharp scroll reveal (signature move) ----------
+   Elements arrive out-of-focus and settle into focus, like a lens
+   pulling. Add .reveal in markup; JS adds .in when it enters the
+   viewport. Stagger siblings with --i (0, 1, 2, …). */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  filter: blur(14px);
+  transition:
+    opacity var(--dur-reveal) var(--ease-dreamy),
+    transform var(--dur-reveal) var(--ease-dreamy),
+    filter var(--dur-reveal) var(--ease-dreamy);
+  transition-delay: calc(var(--i, 0) * 120ms);
+  will-change: opacity, transform, filter;
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+}
+
+/* Larger cinematic variant for heroes/plates */
+.reveal--far {
+  transform: translateY(60px) scale(0.97);
+  filter: blur(22px);
+}
+
+/* ---------- Frosted page transition ----------
+   Add .page-frost to a fixed overlay div; toggle .exiting on
+   route change, remove after navigation completes. */
+.page-frost {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  background: rgba(247, 239, 228, 0.35);
+  -webkit-backdrop-filter: blur(0);
+  backdrop-filter: blur(0);
+  opacity: 0;
+  transition: opacity 0.45s var(--ease-melt),
+              backdrop-filter 0.45s var(--ease-melt);
+}
+.page-frost.exiting {
+  opacity: 1;
+  -webkit-backdrop-filter: blur(30px);
+  backdrop-filter: blur(30px);
+}
+
+/* ---------- Floating idle motion for clippings ---------- */
+@keyframes float-soft {
+  0%, 100% { transform: rotate(var(--tilt, -1.5deg)) translateY(0); }
+  50%      { transform: rotate(var(--tilt, -1.5deg)) translateY(-8px); }
+}
+.clipping--floating {
+  animation: float-soft 7s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * -1.7s);
+}
+
+/* ---------- Stat count-up hooks ---------- */
+/* Number itself is animated by JS; this styles the settle. */
+.stat-value {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-style: italic;
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  line-height: 1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.stat-label {
+  margin-top: 0.5rem;
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+/* ---------- Accessibility ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .blob--honey, .blob--apricot, .blob--lilac, .blob--violet, .blob--rose,
+  .clipping--floating {
+    animation: none;
+  }
+  .reveal, .reveal--far {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+  .page-frost { transition: none; }
+}
+
+/* ============================================================
+   JS companion (drop into your app once):
+
+   const io = new IntersectionObserver((entries) => {
+     for (const e of entries) {
+       if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+     }
+   }, { threshold: 0.18 });
+   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+   // Touch devices: melt the frost on the card nearest viewport center
+   const focusIO = new IntersectionObserver((entries) => {
+     for (const e of entries) e.target.classList.toggle('is-focused', e.isIntersecting);
+   }, { rootMargin: '-40% 0px -40% 0px' });
+   document.querySelectorAll('.frost-card, .aura').forEach(el => focusIO.observe(el));
+   ============================================================ */
