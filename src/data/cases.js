@@ -6,8 +6,98 @@ const BASE = import.meta.env.BASE_URL
 
 export const caseStudies = [
   {
-    id: 'twisties-election',
+    id: 'sharkbeauty-cryoglow',
     no: '01',
+    title: 'SharkBeauty CryoGlow',
+    tagline: 'A medical device, made covetable',
+    category: '360° Launch',
+    year: 'Feb–Jul 2026',
+    accent: '#e8a7c4',
+    card: `${BASE}images/shark-card.webp`,
+    cardAlt: 'Grid of phones playing CryoGlow LED mask creator content',
+    hero: `${BASE}images/shark-light.webp`,
+    heroAlt: 'Light Therapy content series by Shark CryoGlow on two phones',
+    insight:
+      '18 months of social listening showed beauty audiences drifting from hype to expertise. A clinical LED mask could win the crowded skincare market — if the person holding it was someone they already trusted.',
+    play:
+      'We built the launch around Chloe Morello — credible, loved, underpriced by the market — and wrapped a 360° campaign around her voice: premium series, always-on social, micro-influencers, OOH and events.',
+    execution: [
+      'Creator partnership with Chloe Morello anchors the launch in trust',
+      "Bespoke content series — 'Light Therapy' — turns clinical claims into watchable ritual",
+      '100+ pieces of always-on social keep the algorithm fed for weeks',
+      'Micro-influencer and event program drives trial across AU + NZ',
+    ],
+    stats: [
+      { value: 12.5, suffix: 'M', decimals: 1, label: 'Total reach AU + NZ' },
+      { value: 18.8, suffix: '×', decimals: 1, label: 'Creative ROI' },
+      { value: 850, label: 'Week-one units — target was 300' },
+      { value: 100, suffix: '+', label: 'Pieces of social content' },
+    ],
+    deliverables: ['Launch strategy', 'Creator partnership', 'Content series', 'OOH & events'],
+    marquee: '18.8× creative ROI — CryoGlow',
+  },
+  {
+    id: 'australian-fashion-week',
+    no: '02',
+    title: 'Australian Fashion Week',
+    tagline: 'TikTok energy on a polished runway',
+    category: 'Event Sponsorship',
+    year: 'May 2026',
+    accent: '#8e6fd0',
+    card: null, // imagery under embargo — rendered as a typographic panel
+    cardAlt: 'Australian Fashion Week — typographic panel',
+    hero: null,
+    heroAlt: '',
+    insight:
+      "Fashion Week is built for Instagram perfection — and younger audiences scroll straight past perfection. The prestige was real; the energy wasn't translating.",
+    play:
+      'We flipped the coverage model: instead of polished post-produced films, we ran TikTok-first — raw backstage moments, vox pops, live reactions and giveaways captured and posted while the runway was still warm.',
+    execution: [
+      'Influencer network mobilised across every show',
+      'Behind-the-scenes and front-row reactions captured in real time',
+      'On-the-ground vox pops bring the audience onto the runway',
+      'Integrated giveaways convert spectacle into participation',
+    ],
+    stats: [
+      { value: 3, suffix: 'M', label: 'Total views' },
+      { value: 270, label: 'Posts & stories' },
+      { value: 4.34, prefix: '+', suffix: '%', decimals: 2, label: 'Engagement rate' },
+    ],
+    deliverables: ['Event strategy', 'Real-time content ops', 'Influencer activation', 'Giveaway mechanics'],
+    marquee: 'Fashion Week, posted before the encore',
+  },
+  {
+    id: 'cruiser-brat-summer',
+    no: '03',
+    title: 'Cruiser × Brat Summer',
+    tagline: 'When the culture went brat, Cruiser was already cold',
+    category: 'Product Launch',
+    year: '2024',
+    accent: '#9dc93b',
+    card: `${BASE}images/cruiser-card.webp`,
+    cardAlt: 'Vodka Cruiser Summer Apple four-pack against a lime green backdrop',
+    hero: `${BASE}images/cruiser-billboard.webp`,
+    heroAlt: "Roadside billboards reading 'ur so… drinkin' that?' in brat green",
+    insight:
+      "Vodka Cruiser carried the memory of someone else's youth. Gen Z wasn't going to be argued into the brand — but they could meet it inside their own cultural moment, if we moved at the speed of the feed.",
+    play:
+      "Charli XCX turned the world lime green and we answered in kind: a Summer Apple release with brat-coded OOH ('drinkin' that? ur so…') timed to the exact cultural second, from Laneway Festival to the group chat.",
+    execution: [
+      'Summer Apple flavour drop, brat-coded from pack to platform',
+      "Lowercase billboards speak fluent brat — 'dyeing your hair green for a festival?'",
+      'Laneway Festival activation puts the bottle in the culture, not just the ad break',
+      'Social-first content built for velocity over polish',
+    ],
+    stats: [
+      { value: 757, suffix: 'K', label: 'Users reached' },
+      { value: 1, suffix: ' summer', label: 'Owned, start to finish' },
+    ],
+    deliverables: ['Cultural timing strategy', 'OOH', 'Festival activation', 'Social campaign'],
+    marquee: "ur so… drinkin' that?",
+  },
+  {
+    id: 'twisties-election',
+    no: '04',
     title: 'The Twisties Election',
     tagline: 'The flavour feud that fired up a nation',
     category: 'Brand Activation',
@@ -51,7 +141,7 @@ export const caseStudies = [
   },
   {
     id: 'doritos-coriander',
-    no: '02',
+    no: '05',
     title: 'Doritos “Wash Your Mouth Out”',
     tagline: '1 in 5 Australians taste soap. We made them a chip anyway.',
     category: 'PR · Limited Product',
@@ -90,96 +180,6 @@ export const caseStudies = [
     ],
     deliverables: ['Product & pack strategy', 'Soap-adjacent OOH', 'Tactical PR & seeding', 'Reactive social'],
     marquee: 'A soap tasting chip? Not a fable.',
-  },
-  {
-    id: 'cruiser-brat-summer',
-    no: '03',
-    title: 'Cruiser × Brat Summer',
-    tagline: 'When the culture went brat, Cruiser was already cold',
-    category: 'Product Launch',
-    year: '2024',
-    accent: '#9dc93b',
-    card: `${BASE}images/cruiser-card.webp`,
-    cardAlt: 'Vodka Cruiser Summer Apple four-pack against a lime green backdrop',
-    hero: `${BASE}images/cruiser-billboard.webp`,
-    heroAlt: "Roadside billboards reading 'ur so… drinkin' that?' in brat green",
-    insight:
-      "Vodka Cruiser carried the memory of someone else's youth. Gen Z wasn't going to be argued into the brand — but they could meet it inside their own cultural moment, if we moved at the speed of the feed.",
-    play:
-      "Charli XCX turned the world lime green and we answered in kind: a Summer Apple release with brat-coded OOH ('drinkin' that? ur so…') timed to the exact cultural second, from Laneway Festival to the group chat.",
-    execution: [
-      'Summer Apple flavour drop, brat-coded from pack to platform',
-      "Lowercase billboards speak fluent brat — 'dyeing your hair green for a festival?'",
-      'Laneway Festival activation puts the bottle in the culture, not just the ad break',
-      'Social-first content built for velocity over polish',
-    ],
-    stats: [
-      { value: 757, suffix: 'K', label: 'Users reached' },
-      { value: 1, suffix: ' summer', label: 'Owned, start to finish' },
-    ],
-    deliverables: ['Cultural timing strategy', 'OOH', 'Festival activation', 'Social campaign'],
-    marquee: "ur so… drinkin' that?",
-  },
-  {
-    id: 'sharkbeauty-cryoglow',
-    no: '04',
-    title: 'SharkBeauty CryoGlow',
-    tagline: 'A medical device, made covetable',
-    category: '360° Launch',
-    year: '2024',
-    accent: '#e8a7c4',
-    card: `${BASE}images/shark-card.webp`,
-    cardAlt: 'Grid of phones playing CryoGlow LED mask creator content',
-    hero: `${BASE}images/shark-light.webp`,
-    heroAlt: 'Light Therapy content series by Shark CryoGlow on two phones',
-    insight:
-      '18 months of social listening showed beauty audiences drifting from hype to expertise. A clinical LED mask could win the crowded skincare market — if the person holding it was someone they already trusted.',
-    play:
-      'We built the launch around Chloe Morello — credible, loved, underpriced by the market — and wrapped a 360° campaign around her voice: premium series, always-on social, micro-influencers, OOH and events.',
-    execution: [
-      'Creator partnership with Chloe Morello anchors the launch in trust',
-      "Bespoke content series — 'Light Therapy' — turns clinical claims into watchable ritual",
-      '100+ pieces of always-on social keep the algorithm fed for weeks',
-      'Micro-influencer and event program drives trial across AU + NZ',
-    ],
-    stats: [
-      { value: 12.5, suffix: 'M', decimals: 1, label: 'Total reach AU + NZ' },
-      { value: 18.8, suffix: '×', decimals: 1, label: 'Creative ROI' },
-      { value: 850, label: 'Week-one units — target was 300' },
-      { value: 100, suffix: '+', label: 'Pieces of social content' },
-    ],
-    deliverables: ['Launch strategy', 'Creator partnership', 'Content series', 'OOH & events'],
-    marquee: '18.8× creative ROI — CryoGlow',
-  },
-  {
-    id: 'australian-fashion-week',
-    no: '05',
-    title: 'Australian Fashion Week',
-    tagline: 'TikTok energy on a polished runway',
-    category: 'Event Sponsorship',
-    year: '2024',
-    accent: '#8e6fd0',
-    card: null, // imagery under embargo — rendered as a typographic panel
-    cardAlt: 'Australian Fashion Week — typographic panel',
-    hero: null,
-    heroAlt: '',
-    insight:
-      "Fashion Week is built for Instagram perfection — and younger audiences scroll straight past perfection. The prestige was real; the energy wasn't translating.",
-    play:
-      'We flipped the coverage model: instead of polished post-produced films, we ran TikTok-first — raw backstage moments, vox pops, live reactions and giveaways captured and posted while the runway was still warm.',
-    execution: [
-      'Influencer network mobilised across every show',
-      'Behind-the-scenes and front-row reactions captured in real time',
-      'On-the-ground vox pops bring the audience onto the runway',
-      'Integrated giveaways convert spectacle into participation',
-    ],
-    stats: [
-      { value: 3, suffix: 'M', label: 'Total views' },
-      { value: 270, label: 'Posts & stories' },
-      { value: 4.34, prefix: '+', suffix: '%', decimals: 2, label: 'Engagement rate' },
-    ],
-    deliverables: ['Event strategy', 'Real-time content ops', 'Influencer activation', 'Giveaway mechanics'],
-    marquee: 'Fashion Week, posted before the encore',
   },
 ]
 
