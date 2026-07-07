@@ -24,14 +24,14 @@ export const caseStudies = [
     execution: [
       'Creator partnership with Chloe Morello anchors the launch in trust',
       "Bespoke content series — 'Light Therapy' — turns clinical claims into watchable ritual",
-      '100+ pieces of always-on social keep the algorithm fed for weeks',
+      '300+ pieces of always-on social keep the algorithm fed for weeks',
       'Micro-influencer and event program drives trial across AU + NZ',
     ],
     stats: [
-      { value: 12.5, suffix: 'M', decimals: 1, label: 'Total reach AU + NZ' },
+      { value: 21.5, suffix: 'M', decimals: 1, label: 'Total reach AU + NZ' },
       { value: 18.8, suffix: '×', decimals: 1, label: 'Creative ROI' },
       { value: 850, label: 'Week-one units — target was 300' },
-      { value: 100, suffix: '+', label: 'Pieces of social content' },
+      { value: 300, suffix: '+', label: 'Pieces of social content' },
     ],
     deliverables: ['Launch strategy', 'Creator partnership', 'Content series', 'OOH & events'],
     marquee: '18.8× creative ROI — CryoGlow',
